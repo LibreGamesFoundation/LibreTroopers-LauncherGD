@@ -1,6 +1,259 @@
 [gd_scene format=3 uid="uid://gnoqffe7divg"]
 
 [ext_resource type="Script" uid="uid://b34dsc5utofqr" path="res://scenes/main/main.gd" id="1_hyk8p"]
+[ext_resource type="Theme" path="res://theme/main_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://jc6djjoynend" path="res://black_hole_icon.svg" id="3_logo"]
 
-[node name="Main" type="Node" unique_id=1809996248]
+[node name="Main" type="Control" unique_id=1809996248]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
 script = ExtResource("1_hyk8p")
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LogoIcon" type="TextureRect" parent="Margin/VBox/Header"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="Margin/VBox/Header"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "LibreTroopers"
+
+[node name="Spacer" type="Control" parent="Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VersionLabel" type="Label" parent="Margin/VBox/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"SubtleLabel"
+text = "Launcher v0.0.0"
+
+[node name="Tabs" type="TabContainer" parent="Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="News" type="RichTextLabel" parent="Margin/VBox/Tabs"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Patch 0.1.0[/b]
+- Placeholder patch notes.
+- Fixed placeholder bugs.
+
+[b]Welcome to LibreTroopers![/b]
+News and announcements will appear here."
+metadata/_tab_index = 0
+
+[node name="Releases" type="MarginContainer" parent="Margin/VBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 1
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Tabs/Releases"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Toolbar" type="HBoxContainer" parent="Margin/VBox/Tabs/Releases/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ReleaseSearchEdit" type="LineEdit" parent="Margin/VBox/Tabs/Releases/VBox/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Search releases by version, name or notes..."
+clear_button_enabled = true
+
+[node name="PrereleaseCheck" type="CheckBox" parent="Margin/VBox/Tabs/Releases/VBox/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Show pre-releases"
+
+[node name="RefreshButton" type="Button" parent="Margin/VBox/Tabs/Releases/VBox/Toolbar"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Refresh"
+
+[node name="Split" type="HSplitContainer" parent="Margin/VBox/Tabs/Releases/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ReleaseList" type="ItemList" parent="Margin/VBox/Tabs/Releases/VBox/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Details" type="VBoxContainer" parent="Margin/VBox/Tabs/Releases/VBox/Split"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ReleaseNotes" type="RichTextLabel" parent="Margin/VBox/Tabs/Releases/VBox/Split/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+selection_enabled = true
+text = "Loading releases..."
+
+[node name="OpenReleaseButton" type="Button" parent="Margin/VBox/Tabs/Releases/VBox/Split/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "View on GitHub"
+
+[node name="Settings" type="MarginContainer" parent="Margin/VBox/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+metadata/_tab_index = 2
+
+[node name="VBox" type="VBoxContainer" parent="Margin/VBox/Tabs/Settings"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Grid" type="GridContainer" parent="Margin/VBox/Tabs/Settings/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="GamePathLabel" type="Label" parent="Margin/VBox/Tabs/Settings/VBox/Grid"]
+layout_mode = 2
+text = "Game Executable"
+
+[node name="GamePathRow" type="HBoxContainer" parent="Margin/VBox/Tabs/Settings/VBox/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GamePathEdit" type="LineEdit" parent="Margin/VBox/Tabs/Settings/VBox/Grid/GamePathRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Path to the game executable"
+
+[node name="BrowseButton" type="Button" parent="Margin/VBox/Tabs/Settings/VBox/Grid/GamePathRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Browse..."
+
+[node name="LaunchArgsLabel" type="Label" parent="Margin/VBox/Tabs/Settings/VBox/Grid"]
+layout_mode = 2
+text = "Launch Arguments"
+
+[node name="LaunchArgsEdit" type="LineEdit" parent="Margin/VBox/Tabs/Settings/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "e.g. --fullscreen"
+
+[node name="Empty" type="Control" parent="Margin/VBox/Tabs/Settings/VBox/Grid"]
+layout_mode = 2
+
+[node name="CloseOnLaunchCheck" type="CheckBox" parent="Margin/VBox/Tabs/Settings/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Close launcher when the game starts"
+
+[node name="SaveButton" type="Button" parent="Margin/VBox/Tabs/Settings/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Save Settings"
+
+[node name="About" type="RichTextLabel" parent="Margin/VBox/Tabs"]
+visible = false
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]LibreTroopers Launcher[/b]
+A lightweight launcher built with Godot.
+
+Licensed under the terms in the LICENSE file."
+metadata/_tab_index = 3
+
+[node name="Footer" type="HBoxContainer" parent="Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StatusBox" type="VBoxContainer" parent="Margin/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Margin/VBox/Footer/StatusBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ready"
+
+[node name="ProgressBar" type="ProgressBar" parent="Margin/VBox/Footer/StatusBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="UpdateButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Check for Updates"
+
+[node name="PlayButton" type="Button" parent="Margin/VBox/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+theme_type_variation = &"PlayButton"
+text = "Play"
+
+[node name="FileDialog" type="FileDialog" parent="."]
+unique_name_in_owner = true
+title = "Select Game Executable"
+ok_button_text = "Open"
+file_mode = 0
+access = 2
+use_native_dialog = true
+
+[node name="ReleaseRequest" type="HTTPRequest" parent="."]
+unique_name_in_owner = true
+use_threads = true
+timeout = 15.0
