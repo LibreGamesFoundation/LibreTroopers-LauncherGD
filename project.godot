@@ -17,7 +17,7 @@ run/low_processor_mode=true
 run/low_processor_mode_sleep_usec=16000
 boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
-config/icon="res://icon.svg"
+config/icon="uid://jc6djjoynend"
 
 [display]
 
