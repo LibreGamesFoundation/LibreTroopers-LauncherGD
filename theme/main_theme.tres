@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=2 format=3]
+[gd_resource type="Theme" format=3 uid="uid://b1if6jny2di2v"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rtl"]
 content_margin_left = 12.0
@@ -7,10 +7,10 @@ content_margin_right = 12.0
 content_margin_bottom = 12.0
 
 [resource]
-RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_rtl")
-TitleLabel/base_type = &"Label"
-TitleLabel/font_sizes/font_size = 28
-SubtleLabel/base_type = &"Label"
-SubtleLabel/colors/font_color = Color(0.7, 0.7, 0.7, 1)
 PlayButton/base_type = &"Button"
 PlayButton/font_sizes/font_size = 22
+RichTextLabel/styles/normal = SubResource("StyleBoxEmpty_rtl")
+SubtleLabel/base_type = &"Label"
+SubtleLabel/colors/font_color = Color(0.7, 0.7, 0.7, 1)
+TitleLabel/base_type = &"Label"
+TitleLabel/font_sizes/font_size = 28
